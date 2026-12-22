@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Air Hockey – RA3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="lobby" class="panel">
+    <h1 class="neon-title">CYBER <span>AIR HOCKEY</span></h1>
+    <p class="subtitle">Real-Time LAN Multiplayer • WebSocket • 60 Hz</p>
+
+    <div class="lobby-grid">
+      <div class="lobby-form">
+        <div class="form-group">
+          <label for="playerName">Callsign (Your Name)</label>
+          <input id="playerName" type="text" placeholder="e.g. Maria_23" maxlength="16" />
+        </div>
+
+        <div class="form-group">
+          <label for="serverIp">Server IP : Port</label>
+          <input id="serverIp" type="text" value="localhost:8080" placeholder="192.168.43.1:8080" />
+        </div>
+
+        <div class="form-group">
+          <label for="roomCode">Room Code</label>
+          <div class="inline-row">
+            <input id="roomCode" type="text" value="A7K2" maxlength="8" />
+            <button id="randomRoomBtn" type="button" class="mini-btn" title="Generate random room">↻</button>
+          </div>
+        </div>
+
+        <button id="joinBtn" class="neon-btn">CONNECT &amp; PLAY</button>
+        <button id="demoBtn" class="demo-btn">TRY LOCAL DEMO (vs AI)</button>
+      </div>
+
+      <div class="qr-card">
+        <span class="qr-label">SCAN TO JOIN (LAN)</span>
+        <img id="qrImage" alt="Room QR Code" />
+        <button id="copyLinkBtn" type="button" class="mini-btn full">Copy Join Link</button>
+      </div>
+    </div>
+
+    <p id="lobbyStatus" class="status-text">Status: Disconnected</p>
+    <p class="hint">Move with <strong>Mouse</strong> or <strong>Touch</strong> • Press <strong>F3</strong> for Network Diagnostics</p>
+  </div>
+
+  <div id="gameContainer" class="hidden">
+    <div class="hud">
+      <div class="player-tag p1">
+        <span id="p1Name">P1</span>
+        <strong id="p1Score">0</strong>
+      </div>
+      <div class="room-badge">
+        <span id="modeBadge">LAN</span> • ROOM: <span id="activeRoom">A7K2</span>
+      </div>
+      <div class="player-tag p2">
+        <strong id="p2Score">0</strong>
+        <span id="p2Name">P2</span>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+      <div id="winOverlay" class="win-overlay hidden">
+        <h2 id="winnerText">YOU WIN!</h2>
+        <p>First to 7 goals</p>
+        <button id="playAgainBtn" class="neon-btn small">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button id="toggleNetBtn" class="small-btn">Network Panel (F3)</button>
+      <button id="leaveBtn" class="small-btn danger">Leave Room</button>
+    </div>
+  </div>
+
+  <div id="networkPanel" class="net-panel hidden">
+    <h3>NETWORK DIAGNOSTICS</h3>
+    <div class="net-row"><span>Status</span><strong id="netStatus">Offline</strong></div>
+    <div class="net-row"><span>Mode</span><strong id="netMode">LAN / WS</strong></div>
+    <div class="net-row"><span>Server</span><strong id="netServer">-</strong></div>
+    <div class="net-row"><span>Protocol</span><strong>WebSocket (WS)</strong></div>
+    <div class="net-row"><span>Ping (RTT)</span><strong id="netPing">0 ms</strong></div>
+    <div class="net-row"><span>Msg / sec</span><strong id="netRate">0 /s</strong></div>
+    <div class="net-row"><span>Target Rate</span><strong>60 Hz</strong></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
